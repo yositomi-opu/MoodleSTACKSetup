@@ -1,6 +1,12 @@
 # Development handoff
 
-Updated: 2026-10-05
+Updated: 2026-12-25
+
+## Windows setup guide
+
+- README.md and WINDOWS.md cover Git and Python installation, PATH recovery, and the Docker prerequisites. On M2 Macs running Parallels, stop at `.\moodle.cmd --help`. The public setup uses `.\moodle.cmd credentials` for initial admin access.
+- Linux checks passed with `python3 -B scripts/manage.py --help`, `python3 -B -m unittest discover -s scripts/tests` (15 tests) and `git diff --check`.
+- Windows PowerShell and cmd steps remain unverified in this update. Follow WINDOWS.md on Windows x64 to check setup, login, STACK grading, persistence, repeated setup and backup.
 
 ## Scope
 

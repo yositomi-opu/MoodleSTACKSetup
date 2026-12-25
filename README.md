@@ -40,19 +40,25 @@ MoodleのGPLライセンスへの同意が必要です。setupは公式CLIの `-
 
 ## 初回導入（Windows）
 
-Docker Desktop（Linuxコンテナー／WSL 2バックエンド）、Git、Python 3.10以降（`py`ランチャー付き）を導入し、Docker Desktopを起動してください。Make・Bash・ホストのPHP・Maxima・OpenSSLは不要です。Windows x64を導入候補とし、Windows Armは未検証です。
+まず [Windows 導入・検証手順](WINDOWS.md) で Git と Python 3.10 以降（`py -3` または `python`）を確認してください。Make・Bash は不要です。`Python` とだけ表示される場合の対処も掲載しています。
 
-PowerShellで、OneDriveなどの同期対象外の個人用フォルダーにcloneします。
+PowerShell で OneDrive などの同期対象外の個人用フォルダーに clone します。
 
 ```powershell
 git clone https://github.com/yositomi-opu/MoodleSTACKSetup.git
 cd MoodleSTACKSetup
-.\moodle.cmd doctor
-.\moodle.cmd setup start
-.\moodle.cmd credentials
+.\moodle.cmd --help
 ```
 
-http://localhost:8088 を開きます。Makeを導入済みなら `make setup start` でも同じWindows用処理を呼び出します。`moodle.cmd`の代わりに `py -3 scripts/manage.py setup start` も使えます。PowerShellの実行ポリシー変更は不要です。Dockerの起動やWSL導入は利用者が行い、このコマンドではOS設定を変更しません。
+**M2 Mac の Parallels 上ではここまで**が起動確認の範囲です。[WSL 2 が利用できないため](https://kb.parallels.com/en/129497)、以下は Docker Desktop（WSL 2、Linux コンテナー）が動作する Windows x64 実機で行います。Windows Arm 実機は未検証です。
+
+Docker Desktop を起動し、`.\moodle.cmd doctor` で「Dockerの準備完了」と表示されたら、次を実行します。
+
+```powershell
+.\moodle.cmd setup start
+```
+
+起動後に `.\moodle.cmd credentials` で初期パスワードを確認し、http://localhost:8088 を開いて `admin` でログインします。PowerShell の実行ポリシー変更は不要です。
 
 Windows用の管理処理は、Macと同じComposeプロジェクト・ポート・DB・ファイル保存先を使用します。既存の環境を初期化せず、setupは新規インストールまたは通常のDB更新を行います。ソース・イメージは固定版（Moodle 4.5.15／STACK 4.13.1）で、最新版を自動取得するものではありません。5.2用の未公開開発環境はこの導入には含まれません。
 
