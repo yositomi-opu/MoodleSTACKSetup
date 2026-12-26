@@ -1,5 +1,10 @@
 # Development handoff
 
+## 初期管理者のパスワード再設定
+
+- 公開版の Moodle 4.5・5.3 に `admin-reset` と `admin-reset53` を追加。起動中の Web コンテナで Moodle 標準 CLI を実行する。パスワードは非表示で２回入力し、標準入力で渡す。導入時の設定ファイルは保持する。
+- Bash 構文検査、Make の振り分け、Python 管理処理テスト、差分の空白検査を実施。共通スクリプトは疑似端末で表示抑止・不一致拒否・模擬 CLI への引き渡しを確認済み。Docker CLI がない環境のため実 DB での再設定とブラウザーでの再ログインは未検証。
+
 Updated: 2026-12-25
 
 ## Windows setup guide

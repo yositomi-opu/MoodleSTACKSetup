@@ -12,7 +12,7 @@ import sys
 import webbrowser
 
 ROOT = Path(__file__).resolve().parents[1]
-ACTIONS = ('doctor', 'setup', 'start', 'stop', 'restart', 'check', 'logs', 'status', 'open', 'credentials', 'backup')
+ACTIONS = ('doctor', 'setup', 'start', 'stop', 'restart', 'check', 'logs', 'status', 'open', 'credentials', 'backup', 'admin-reset')
 
 
 class Manager:
@@ -158,6 +158,9 @@ class Manager:
             self.compose('--profile', 'installed', 'logs', '--tail=80')
         elif action == 'status':
             self.compose('--profile', 'installed', 'ps')
+        elif action == 'admin-reset':
+            reset_script = (self.root / 'scripts' / 'admin-reset.sh').read_text(encoding='utf-8')
+            self.compose('exec', '--user', 'www-data', 'web', 'bash', '-c', reset_script)
         elif action == 'backup':
             self.backup()
 

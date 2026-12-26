@@ -6,8 +6,8 @@ else
 RUN_MANAGER = bash scripts/manage.sh
 endif
 
-.PHONY: setup start stop restart check logs status open credentials backup
-setup start stop restart check logs status open credentials backup:
+.PHONY: setup start stop restart check logs status open credentials backup admin-reset
+setup start stop restart check logs status open credentials backup admin-reset:
 	@$(RUN_MANAGER) $@
 
 # Separate Moodle 5.3 site; legacy targets and data remain unchanged.
@@ -16,6 +16,6 @@ PYTHON53 ?= py -3
 else
 PYTHON53 ?= python3
 endif
-.PHONY: setup53 start53 stop53 restart53 check53 logs53 status53 open53 credentials53 backup53 doctor53
-setup53 start53 stop53 restart53 check53 logs53 status53 open53 credentials53 backup53 doctor53:
+.PHONY: setup53 start53 stop53 restart53 check53 logs53 status53 open53 credentials53 backup53 doctor53 admin-reset53
+setup53 start53 stop53 restart53 check53 logs53 status53 open53 credentials53 backup53 doctor53 admin-reset53:
 	@$(PYTHON53) scripts/manage.py $@

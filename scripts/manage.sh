@@ -49,6 +49,7 @@ case "$action" in
   stop) compose --profile installed stop;;
   restart) compose --profile installed stop; bash scripts/manage.sh start;;
   check) compose exec -T --user www-data web php /opt/macmoodle/check.php;;
+  admin-reset) compose exec --user www-data web bash -c "$(cat scripts/admin-reset.sh)";;
   logs) compose --profile installed logs --tail=80;;
   status) compose --profile installed ps;;
   backup)
@@ -65,5 +66,5 @@ case "$action" in
     compose config --images > "$destination/images.txt"
     echo "Backup saved to $destination"
     ;;
-  *) echo 'Use make setup/start/stop/restart/check/status/logs/open/credentials/backup'; exit 1;;
+  *) echo 'Use make setup/start/stop/restart/check/status/logs/open/credentials/backup/admin-reset'; exit 1;;
 esac

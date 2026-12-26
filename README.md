@@ -78,10 +78,19 @@ English: On Windows, install Docker Desktop with Linux containers/WSL 2, Git and
 | `make status` | 起動状況 |
 | `make logs` | 最近のログ |
 | `make backup` | Webと定期処理を停止しDB・ファイル・設定をバックアップ |
+| `make admin-reset` | 起動中の Moodle の初期管理者 `admin` のパスワードを再設定 |
 
 Mac再起動後は `make start` を使います。常時自動起動は前提にしていません。
 setupを繰り返しても初期化やパスワード再設定はしません。ただしソース更新後のsetupは
 MoodleのDBアップグレードを行うため、更新前にバックアップを取ってください。
+
+### 初期管理者のパスワードを再設定する
+
+対象の Moodle を起動した状態で `make admin-reset` を実行し、新しいパスワードを２回入力します。
+入力は画面に表示されず、Moodle のパスワードポリシーが適用されます。
+5.3 は `make admin-reset53` を使います。
+Windows のランチャーでは `.\moodle.cmd admin-reset`、5.3 は `.\moodle.cmd admin-reset53` です。
+再設定後は新しいパスワードでブラウザーにログインします。`make credentials` が表示する値は導入時のままです。
 
 ## Moodle 5.3を追加する
 
