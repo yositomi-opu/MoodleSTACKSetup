@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native Windows management; no Bash, OpenSSL or PowerShell binary redirection."""
+"""Docker-based Moodle management on Windows, Linux, and macOS."""
 import argparse
 from datetime import datetime
 import os
@@ -38,13 +38,23 @@ class Manager:
                          '--env-file', self.settings_file, '-f', self.compose_file, *args], **kwargs)
 
     def doctor(self):
+        linux_host = sys.platform.startswith('linux')
         if not shutil.which('docker'):
+            if linux_host:
+                raise ValueError('Install Docker Engine, Compose and Buildx. On Arch Linux use docker, docker-compose and docker-buildx.')
             raise ValueError('Docker is not on PATH. Install Docker Desktop, then reopen PowerShell. / Docker Desktopを導入し、PowerShellを開き直してください。')
         self.run(['docker', 'compose', 'version'])
         try:
             result = self.run(['docker', 'info', '--format', '{{.OSType}}'],
                               capture_output=True, text=True)
-        except subprocess.CalledProcessError:
+        except subprocess.CalledProcessError as error:
+            if linux_host:
+                detail = (error.stderr or '').strip()
+                if 'permission denied' in detail.lower():
+                    guidance = 'Check Docker socket permissions and log in again if your group membership changed.'
+                else:
+                    guidance = 'Check the Docker daemon with docker info and systemctl status docker.service.'
+                raise ValueError(guidance + (f'\n{detail}' if detail else '')) from None
             raise ValueError('Docker is not ready. Start Docker Desktop and wait for its engine. / Docker Desktopを起動し、エンジン起動を待ってください。') from None
         if result.stdout.strip() != 'linux':
             raise ValueError('Use Linux containers in Docker Desktop. / Docker DesktopをLinuxコンテナーに切り替えてください。')
@@ -131,7 +141,8 @@ class Manager:
                 print('URL: ' + url + '\nUsername: admin\nInitial password: ' + values['ADMIN_PASSWORD'])
             else:
                 print(url)
-                webbrowser.open(url)
+                if not webbrowser.open(url):
+                    print('Open the URL above in your browser. / 上記URLをブラウザーで開いてください。')
             return
         if action != 'setup':
             self.settings()  # Fail before contacting Docker when setup is missing.
@@ -166,7 +177,7 @@ class Manager:
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='MoodleSTACKSetup: native Windows commands / Windows用管理コマンド')
+    parser = argparse.ArgumentParser(description='MoodleSTACKSetup: Docker-based Moodle management')
     parser.add_argument('--moodle', choices=('45', '53'), default='45')
     parser.add_argument('actions', nargs='+', choices=ACTIONS + tuple(a + '53' for a in ACTIONS))
     args = parser.parse_args(argv)

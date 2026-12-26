@@ -3,11 +3,19 @@ ifeq ($(OS),Windows_NT)
 PYTHON ?= py -3
 RUN_MANAGER = $(PYTHON) scripts/manage.py
 else
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Linux)
+PYTHON ?= python3
+RUN_MANAGER = $(PYTHON) scripts/manage.py
+else ifeq ($(UNAME_S),Darwin)
 RUN_MANAGER = bash scripts/manage.sh
+else
+$(error Unsupported operating system: $(UNAME_S))
+endif
 endif
 
-.PHONY: setup start stop restart check logs status open credentials backup admin-reset
-setup start stop restart check logs status open credentials backup admin-reset:
+.PHONY: setup start stop restart check logs status open credentials backup admin-reset doctor
+setup start stop restart check logs status open credentials backup admin-reset doctor:
 	@$(RUN_MANAGER) $@
 
 # Separate Moodle 5.3 site; legacy targets and data remain unchanged.

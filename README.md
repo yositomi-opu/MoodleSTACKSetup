@@ -66,6 +66,36 @@ Windowsでは以下の表の `make start` を `.\moodle.cmd start`、`make backu
 
 English: On Windows, install Docker Desktop with Linux containers/WSL 2, Git and Python 3.10+ with the `py` launcher. Start Docker Desktop, clone the repository into a private non-synced folder, and run `.\moodle.cmd doctor`, `.\moodle.cmd setup start`, then `.\moodle.cmd credentials` in PowerShell. GNU Make is optional; `make setup start` routes to the native Windows manager when installed. No Bash, host PHP/Maxima/OpenSSL or PowerShell execution-policy change is required. Versions stay pinned; Windows end-to-end installation and browser grading remain unverified. See [Windows guide](WINDOWS.md).
 
+## 初回導入（Arch Linux）
+
+x86_64 の Arch Linux では、Docker Engine と Compose、Buildx を使います。
+既存のパッケージと合わせて更新します。
+
+```sh
+sudo pacman -Syu --needed docker docker-compose docker-buildx git make python
+sudo systemctl enable --now docker.service
+```
+
+通常ユーザーで `docker info` を実行できる状態にします。システムの Docker ソケットを
+`docker` グループ経由で利用する場合は、管理者がユーザーをグループに追加してから、
+ログアウトしてログインし直してください。グループには実質的に root 相当の権限があります。
+カーネルの更新直後に Docker が veth を作成できない場合は再起動し、ディスクの空き容量も確認してください。
+
+公開リポジトリを clone し、作業フォルダーで通常ユーザーとして次を実行します。
+
+```sh
+make doctor
+make setup start
+make check
+```
+
+4.5 は初期設定で http://localhost:8088 です。5.3 では `make setup53 start53 check53` を使います。
+既存サイトを更新する場合は対象版のバックアップを取ってから setup してください。
+`make open` でブラウザーが開かない場合は、表示された URL を手動で開けます。
+
+English: On x86_64 Arch Linux, install Docker Engine, Compose, Buildx, Git, GNU Make and Python 3.10+.
+Start Docker and run the commands above as a user with access to the Docker engine.
+
 ## 日常の操作
 
 | コマンド | 内容 |

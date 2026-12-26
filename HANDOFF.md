@@ -1,5 +1,10 @@
 # Development handoff
 
+## Arch Linux 対応
+
+- 公開版の Moodle 4.5・5.3 を x86_64 の Arch Linux から操作できるように、Linux の make ターゲットを Python 管理処理へ振り分ける。Docker の準備状況は `make doctor` で確認する。既存の固定ソースと Docker ボリューム設定は維持する。
+- 公開版で Python テスト16件、Bash 構文、Make の Linux・macOS・Windows の振り分け、差分の空白検査が成功。実 Docker での setup・再 setup・起動停止・STACK ヘルスチェックとブラウザー操作は未検証。
+
 ## Moodle 4.5.17 への更新
 
 - 4.5 の Moodle 本体を公式タグ v4.5.17（Build 20261207、commit 9bf85a81cca25af2547355ad8950c40118567833）に固定。公式版の `version.php`、4.5.15 と同一の `admin/environment.xml`、固定済み STACK の Moodle 最小要件を照合した。STACK 4.13.1、GoeMaxima 2026080600、Docker イメージの固定値は維持。

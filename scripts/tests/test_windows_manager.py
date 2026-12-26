@@ -114,6 +114,7 @@ class ManagerTests(unittest.TestCase):
                 self.manager.action('setup')
         self.assertFalse((self.root / '.env').exists())
 
+    @patch.object(manage.sys, 'platform', 'win32')
     def test_doctor_missing_docker_and_unavailable_engine(self):
         with patch.object(manage.shutil, 'which', return_value=None):
             with self.assertRaisesRegex(ValueError, 'PATH'):

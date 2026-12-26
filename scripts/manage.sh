@@ -18,6 +18,11 @@ docker_ready() {
 }
 # Match the Python manager: this project's .env owns interpolation credentials.
 compose() { env -u DB_PASSWORD -u ADMIN_PASSWORD -u MOODLE_PORT docker compose --project-name macmoodlesetup --env-file .env -f compose.yaml "$@"; }
+if [ "$action" = doctor ]; then
+  docker_ready
+  echo 'Docker Compose and Linux engine: OK / Dockerの準備完了'
+  exit
+fi
 if [ "$action" = setup ] && [ ! -e .env ]; then
   umask 077
   { printf 'MOODLE_PORT=8088\nDB_PASSWORD=%s\nADMIN_PASSWORD=Mm1!%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 16)"; } > .env
@@ -66,5 +71,5 @@ case "$action" in
     compose config --images > "$destination/images.txt"
     echo "Backup saved to $destination"
     ;;
-  *) echo 'Use make setup/start/stop/restart/check/status/logs/open/credentials/backup/admin-reset'; exit 1;;
+  *) echo 'Use make doctor/setup/start/stop/restart/check/status/logs/open/credentials/backup/admin-reset'; exit 1;;
 esac
