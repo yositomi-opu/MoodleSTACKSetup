@@ -60,7 +60,7 @@ Docker Desktop を起動し、`.\moodle.cmd doctor` で「Dockerの準備完了�
 
 起動後に `.\moodle.cmd credentials` で初期パスワードを確認し、http://localhost:8088 を開いて `admin` でログインします。PowerShell の実行ポリシー変更は不要です。
 
-Windows用の管理処理は、Macと同じComposeプロジェクト・ポート・DB・ファイル保存先を使用します。既存の環境を初期化せず、setupは新規インストールまたは通常のDB更新を行います。ソース・イメージは固定版（Moodle 4.5.15／STACK 4.13.1）で、最新版を自動取得するものではありません。5.2用の未公開開発環境はこの導入には含まれません。
+Windows用の管理処理は、Macと同じComposeプロジェクト・ポート・DB・ファイル保存先を使用します。既存の環境を初期化せず、setupは新規インストールまたは通常のDB更新を行います。ソース・イメージは固定版（Moodle 4.5.17／STACK 4.13.1）で、最新版を自動取得するものではありません。5.2用の未公開開発環境はこの導入には含まれません。
 
 Windowsでは以下の表の `make start` を `.\moodle.cmd start`、`make backup` を `.\moodle.cmd backup` のように読み替えられます。`doctor` は設定ファイルやDBを作らず、Docker ComposeとLinuxエンジンの準備状態を確認します。[詳しい導入・実機確認・トラブル対応](WINDOWS.md)を参照してください。
 

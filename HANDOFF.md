@@ -1,5 +1,10 @@
 # Development handoff
 
+## Moodle 4.5.17 への更新
+
+- 4.5 の Moodle 本体を公式タグ v4.5.17（Build 20261207、commit 9bf85a81cca25af2547355ad8950c40118567833）に固定。公式版の `version.php`、4.5.15 と同一の `admin/environment.xml`、固定済み STACK の Moodle 最小要件を照合した。STACK 4.13.1、GoeMaxima 2026080600、Docker イメージの固定値は維持。
+- Python 管理処理の既存テスト15件と `git diff --check` が成功。Docker CLI がないため、新規 setup・既存 DB のアップグレードと再 setup・起動停止・STACK ヘルスチェック・ブラウザー確認は未実施。
+
 ## 初期管理者のパスワード再設定
 
 - 公開版の Moodle 4.5・5.3 に `admin-reset` と `admin-reset53` を追加。起動中の Web コンテナで Moodle 標準 CLI を実行する。パスワードは非表示で２回入力し、標準入力で渡す。導入時の設定ファイルは保持する。

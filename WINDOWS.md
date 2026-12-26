@@ -139,7 +139,7 @@ Use Windows x64, Docker Desktop with Linux containers (WSL 2 recommended), Git a
 
 In PowerShell, clone into a private local folder outside OneDrive, then run `.\moodle.cmd doctor`, `.\moodle.cmd setup start`, and `.\moodle.cmd credentials`. Open http://localhost:8088. Make and Bash are optional/unneeded; GNU Make installations with `py -3` can use `make setup start`. `py -3 scripts/manage.py setup start` is an alternative entry point. No PowerShell execution-policy changes are needed.
 
-Versions remain pinned to Moodle 4.5.15 and STACK 4.13.1. Existing Docker project/volume names are retained. Repeat setup preserves credentials and uses Moodle's normal upgrade path; back up before upgrades. Backups stop writers, write binary bytes directly and leave services stopped. Keep `.env` and backups private using Windows folder permissions. No automatic restore or data reset is provided.
+Versions remain pinned to Moodle 4.5.17 and STACK 4.13.1. Existing Docker project/volume names are retained. Repeat setup preserves credentials and uses Moodle's normal upgrade path; back up before upgrades. Backups stop writers, write binary bytes directly and leave services stopped. Keep `.env` and backups private using Windows folder permissions. No automatic restore or data reset is provided.
 
 For acceptance, verify doctor, initial setup/login, official STACK healthcheck, XML import and correct/incorrect grading, stop/start persistence, repeated setup, and backup followed by restart. Unit tests cover orchestration only and do not establish successful Docker installation or grading. Report OS/CPU/Python/Docker/Compose versions and failing commands, excluding credentials and private course data.
 
